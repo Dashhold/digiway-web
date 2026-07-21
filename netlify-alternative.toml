@@ -1,0 +1,22 @@
+# Alternative Netlify configuration (fallback option)
+# If the main netlify.toml fails, rename this file to netlify.toml
+
+[build]
+  # Alternative build command with more error handling
+  command = "npm ci --legacy-peer-deps || (npm cache clean --force && npm install --legacy-peer-deps) && npm run build"
+  publish = ".next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+[build.environment]
+  NODE_VERSION = "20.20.2"
+  NPM_VERSION = "10"
+  NEXT_TELEMETRY_DISABLED = "1"
+  # Suppress warnings
+  CI = "true"
+  
+# Alternative: If plugin approach fails, use this build command instead:
+# [build]
+#   command = "npm install --legacy-peer-deps && npm run build && cp -r .next/static .next/standalone/.next/ && cp -r public .next/standalone/"
+#   publish = ".next/standalone"
